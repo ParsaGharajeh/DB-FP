@@ -1,0 +1,58 @@
+erDiagram
+    CUSTOMER {
+        int customer_id PK
+        string given_name
+        string family_name
+        string national_code
+        date birth_date
+        string street_address
+        string city_name
+        string zip_code
+        string mobile_number
+        string contact_email
+        date joined_on
+        string status
+    }
+    
+    POLICY_CATEGORY {
+        int category_id PK
+        string category_name
+        string summary
+        decimal default_premium
+        string coverage_info
+        string terms
+    }
+    
+    POLICY {
+        int policy_id PK
+        int category_id FK
+        int customer_id FK
+        date issued_on
+        date valid_until
+        decimal total_premium
+        string payment_status
+        string notes
+    }
+    
+    CLAIM {
+        int claim_id PK
+        int policy_id FK
+        date submitted_on
+        decimal claim_amount
+        string claim_reason
+        string claim_status
+    }
+    
+    PAYMENT {
+        int payment_id PK
+        int policy_id FK
+        date paid_on
+        decimal paid_amount
+        string method
+        string reference_no
+    }
+    
+    CUSTOMER ||--o{ POLICY : "owns"
+    POLICY_CATEGORY ||--o{ POLICY : "includes"
+    POLICY ||--o{ CLAIM : "triggers"
+    POLICY ||--o{ PAYMENT : "funded_by"
